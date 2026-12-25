@@ -14,10 +14,10 @@ class CategoryRepository:
     def get_by_id(self, category_id: str) -> CategoryORM:
         return self.db.get(CategoryORM, category_id)
 
-    def create_category(self, name) -> CategoryORM:
+    def create_category(self, name: str) -> CategoryORM:
         new_category = CategoryORM(name=name)
         self.db.add(new_category)
-        self.db.commit()
+        return new_category
 
     def delete_category(self, CategoryORM) -> None:
         self.db.delete(CategoryORM)

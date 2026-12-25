@@ -7,16 +7,6 @@ from app.services.task import TaskNotFound, TaskService
 router = APIRouter(prefix="/tasks")
 
 
-# def task_orm_to_model(task_orm: TaskORM) -> TaskSchema:
-#     return TaskSchema(
-#         id=task_orm.id, title=task_orm.title, completed=task_orm.completed
-#     )
-
-
-# def category_orm_to_model(category_orm: CategoryORM) -> CategorySchema:
-#     return CategorySchema(id=category_orm.id, name=category_orm.name)
-
-
 @router.get("")
 def read_tasks(
     task_service: TaskService = Depends(get_task_service),
